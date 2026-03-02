@@ -1,0 +1,24 @@
+# Dependencies (re-installed clean inside the image)
+node_modules/
+
+# Secrets — NEVER bake into the image
+.env
+.env.*
+
+# Git
+.git/
+.gitignore
+
+# Logs & temp files
+*.log
+npm-debug.log*
+.tmp/
+.DS_Store
+
+# Dev / docs
+README.md
+SECURITY_REPORT.md
+*.md
+
+# Seed script (run manually, not part of the app)
+seed/

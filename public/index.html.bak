@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Showcaser - A professional platform for developers to showcase UI components and backgrounds with live previews and code">
+  <title>Showcaser - UI Components & Backgrounds Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="/" class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-layer-group"></i>
+        </div>
+        <span class="logo-text">Showcaser</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link active">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="/components" class="nav-link">
+          <i class="fas fa-puzzle-piece"></i> Components
+        </a>
+        <a href="/backgrounds" class="nav-link">
+          <i class="fas fa-palette"></i> Backgrounds
+        </a>
+        <a href="/submit" class="nav-link nav-link-cta">
+          <i class="fas fa-plus"></i> Submit
+        </a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="/" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+      <a href="/components" class="nav-link"><i class="fas fa-puzzle-piece"></i> Components</a>
+      <a href="/backgrounds" class="nav-link"><i class="fas fa-palette"></i> Backgrounds</a>
+      <a href="/submit" class="nav-link nav-link-cta"><i class="fas fa-plus"></i> Submit</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-rocket"></i> Built for Developers
+      </div>
+      <h1 class="hero-title">
+        Showcase Your <span class="gradient-text">UI Creations</span>
+      </h1>
+      <p class="hero-subtitle">
+        Discover, preview, and copy beautiful UI components and backgrounds. 
+        Share your creations with the developer community.
+      </p>
+      <div class="hero-actions">
+        <a href="/components" class="btn btn-primary btn-lg">
+          <i class="fas fa-puzzle-piece"></i> Browse Components
+        </a>
+        <a href="/backgrounds" class="btn btn-outline btn-lg">
+          <i class="fas fa-palette"></i> View Backgrounds
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" id="totalComponents">0</span>
+          <span class="stat-label">Components</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" id="totalBackgrounds">0</span>
+          <span class="stat-label">Backgrounds</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" id="totalCategories">22</span>
+          <span class="stat-label">Categories</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Components -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <i class="fas fa-star"></i> Featured Components
+          </h2>
+          <p class="section-subtitle">Hand-picked UI components with live preview and ready-to-use code</p>
+        </div>
+        <a href="/components" class="btn btn-outline btn-sm">
+          View All <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="grid grid-3" id="featuredComponents">
+        <div class="loading-skeleton">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Backgrounds -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <i class="fas fa-palette"></i> Featured Backgrounds
+          </h2>
+          <p class="section-subtitle">Beautiful CSS backgrounds with gradients, patterns, and animations</p>
+        </div>
+        <a href="/backgrounds" class="btn btn-outline btn-sm">
+          View All <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="grid grid-3" id="featuredBackgrounds">
+        <div class="loading-skeleton">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <i class="fas fa-th-large"></i> Browse by Category
+          </h2>
+          <p class="section-subtitle">Find exactly what you need from our organized collection</p>
+        </div>
+      </div>
+      <div class="categories-grid" id="categoriesGrid">
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-content">
+          <h2>Share Your Creations</h2>
+          <p>Have a beautiful component or background? Share it with thousands of developers worldwide.</p>
+          <a href="/submit" class="btn btn-primary btn-lg">
+            <i class="fas fa-upload"></i> Submit Your Work
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="/" class="logo">
+            <div class="logo-icon">
+              <i class="fas fa-layer-group"></i>
+            </div>
+            <span class="logo-text">Showcaser</span>
+          </a>
+          <p>A professional platform for developers to showcase UI components and backgrounds.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <a href="/components">Components</a>
+          <a href="/backgrounds">Backgrounds</a>
+          <a href="/submit">Submit</a>
+        </div>
+        <div class="footer-links">
+          <h4>Categories</h4>
+          <a href="/components?category=buttons">Buttons</a>
+          <a href="/components?category=cards">Cards</a>
+          <a href="/backgrounds?category=gradients">Gradients</a>
+          <a href="/backgrounds?category=animated">Animated</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Showcaser. Built with <i class="fas fa-heart" style="color: var(--primary)"></i> for developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Component Preview Modal -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Component Preview</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="preview-container" id="modalPreview"></div>
+        <div class="code-tabs">
+          <div class="code-tab-buttons">
+            <button class="code-tab-btn active" data-tab="html">HTML</button>
+            <button class="code-tab-btn" data-tab="css">CSS</button>
+            <button class="code-tab-btn" data-tab="js">JS</button>
+          </div>
+          <div class="code-panel active" data-panel="html">
+            <div class="code-header">
+              <span>HTML</span>
+              <button class="copy-btn" data-copy="html"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre><code id="modalHtml"></code></pre>
+          </div>
+          <div class="code-panel" data-panel="css">
+            <div class="code-header">
+              <span>CSS</span>
+              <button class="copy-btn" data-copy="css"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre><code id="modalCss"></code></pre>
+          </div>
+          <div class="code-panel" data-panel="js">
+            <div class="code-header">
+              <span>JavaScript</span>
+              <button class="copy-btn" data-copy="js"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <pre><code id="modalJs"></code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-meta">
+          <span id="modalAuthor"></span>
+          <span id="modalCategory"></span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline btn-sm" id="modalLikeBtn">
+            <i class="far fa-heart"></i> Like
+          </button>
+          <button class="btn btn-outline btn-sm" id="modalSaveBtn">
+            <i class="far fa-bookmark"></i> Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

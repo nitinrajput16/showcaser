@@ -1,0 +1,48 @@
+# render.yaml — Render Blueprint (infrastructure-as-code)
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: showcaser
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: oregon           # change to: oregon | frankfurt | singapore | ohio
+    plan: free               # free | starter | standard | pro
+    healthCheckPath: /api/health
+
+    envVars:
+      # ── App ──────────────────────────────────────────────────────────────
+      - key: NODE_ENV
+        value: production
+
+      - key: PORT
+        value: 3000
+
+      # The public URL of this service (used for CORS + OAuth callback)
+      # e.g. https://showcaser.onrender.com
+      - key: ALLOWED_ORIGIN
+        sync: false          # set manually in the Render dashboard
+
+      # ── Database ─────────────────────────────────────────────────────────
+      # Use a MongoDB Atlas free cluster: https://www.mongodb.com/atlas
+      - key: MONGODB_URI
+        sync: false          # set manually — never commit this value
+
+      # ── Auth secrets ─────────────────────────────────────────────────────
+      - key: JWT_SECRET
+        generateValue: true  # Render auto-generates a secure random string
+
+      - key: SESSION_SECRET
+        generateValue: true
+
+      # ── Google OAuth (optional — remove if not using Google login) ────────
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+
+      # Must match the callback URL registered in Google Cloud Console:
+      # https://<your-service>.onrender.com/api/auth/google/callback
+      - key: GOOGLE_CALLBACK_URL
+        sync: false

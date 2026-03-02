@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Showcaser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      align-items: start;
+      padding-top: calc(var(--navbar-height) + 40px);
+      padding-bottom: 60px;
+    }
+    /* ---- Sidebar ---- */
+    .sidebar {
+      background: rgba(14,14,18,0.6);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 40px rgba(0,0,0,0.45);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: sticky;
+      top: calc(var(--navbar-height) + 24px);
+    }
+    .sidebar-profile {
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; font-weight: 700; color: white;
+      margin: 0 auto 12px;
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .sidebar-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .sidebar-email { color: var(--text-muted); font-size: .82rem; word-break: break-all; }
+    .sidebar-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      background: rgba(212,160,23,0.08);
+      border: 1px solid rgba(212,160,23,0.15);
+      border-radius: 50px;
+      font-size: .72rem;
+      color: var(--primary-light);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .sidebar-nav { padding: 12px 0; }
+    .sidebar-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 20px;
+      color: var(--text-secondary);
+      font-size: .9rem; font-weight: 500;
+      transition: all var(--transition-fast);
+      cursor: pointer; border: none; background: none;
+      width: 100%; text-align: left; font-family: inherit;
+    }
+    .sidebar-link:hover { color: var(--text-primary); background: rgba(255,255,255,.03); }
+    .sidebar-link.active { color: var(--primary-light); background: rgba(212,160,23,0.06); }
+    .sidebar-link i { width: 18px; text-align: center; }
+    .sidebar-footer { padding: 12px; border-top: 1px solid var(--border); }
+    /* ---- Main ---- */
+    .dash-content { min-width: 0; }
+    .dash-section { display: none; }
+    .dash-section.active { display: block; }
+    .dash-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
+    }
+    .dash-header h2 {
+      font-size: 1.4rem; font-weight: 700;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .dash-header h2 i { color: var(--primary-light); }
+    /* ---- Stats cards ---- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: rgba(18,18,22,0.55);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 4px 20px rgba(0,0,0,0.3);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .stat-card .num {
+      font-size: 1.8rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-card .lbl { font-size: .82rem; color: var(--text-muted); margin-top: 4px; }
+    /* ---- Tabs inside sections ---- */
+    .section-tabs {
+      display: flex; gap: 4px; margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sect-tab {
+      padding: 9px 18px; font-size: .88rem; font-weight: 600;
+      color: var(--text-muted); border-bottom: 2px solid transparent;
+      transition: all var(--transition-fast); cursor: pointer;
+      border-top: none; border-left: none; border-right: none;
+      background: none; font-family: inherit;
+    }
+    .sect-tab:hover { color: var(--text-secondary); }
+    .sect-tab.active { color: var(--primary-light); border-bottom-color: var(--primary); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    /* ---- Compact list card ---- */
+    .item-list { display: flex; flex-direction: column; gap: 12px; }
+    .item-card {
+      background: rgba(16,16,20,0.55);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 2px 12px rgba(0,0,0,0.25);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex; align-items: center; gap: 16px;
+      transition: all var(--transition-fast);
+    }
+    .item-card:hover {
+      border-color: rgba(212,160,23,0.2);
+      background: rgba(24,24,28,0.7);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 6px 24px rgba(0,0,0,0.35), 0 0 16px rgba(212,160,23,0.05);
+    }
+    .item-thumb {
+      width: 64px; height: 48px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+      overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .item-thumb iframe { width: 100%; height: 100%; border: none; pointer-events: none; }
+    .item-info { flex: 1; min-width: 0; }
+    .item-title { font-weight: 600; font-size: .92rem; margin-bottom: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-meta { font-size: .78rem; color: var(--text-muted); }
+    .item-meta .tag { margin-right: 6px; }
+    .item-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .dashboard-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Particle Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-content">
+      <a href="/" class="logo">
+        <div class="logo-icon"><i class="fas fa-layer-group"></i></div>
+        <span class="logo-text">Showcaser</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="/" class="nav-link">Market</a>
+        <a href="/components" class="nav-link">Components</a>
+        <a href="/backgrounds" class="nav-link">Backgrounds</a>
+        <a href="/dashboard" class="nav-link active">Dashboard</a>
+        <a href="/submit" class="nav-link nav-link-cta">Submit Work</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="/" class="nav-link"><i class="fas fa-home"></i> Market</a>
+      <a href="/components" class="nav-link"><i class="fas fa-puzzle-piece"></i> Components</a>
+      <a href="/backgrounds" class="nav-link"><i class="fas fa-palette"></i> Backgrounds</a>
+      <a href="/dashboard" class="nav-link active"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="/submit" class="nav-link nav-link-cta"><i class="fas fa-plus"></i> Submit Work</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-profile">
+          <div class="avatar" id="sidebarAvatar"><i class="fas fa-user"></i></div>
+          <div class="sidebar-name" id="sidebarName">Loading…</div>
+          <div class="sidebar-email" id="sidebarEmail"></div>
+          <div class="sidebar-badge" id="sidebarBadge">Member</div>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="sidebar-link active" data-section="overview"><i class="fas fa-chart-pie"></i> Overview</button>
+          <button class="sidebar-link" data-section="saved"><i class="fas fa-bookmark"></i> Saved Items</button>
+          <button class="sidebar-link" data-section="liked"><i class="fas fa-heart"></i> Liked Items</button>
+          <a href="/submit" class="sidebar-link"><i class="fas fa-plus-circle"></i> Submit New</a>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="btn btn-outline btn-sm btn-full" data-auth="logout">
+            <i class="fas fa-sign-out-alt"></i> Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="dash-content">
+
+        <!-- Overview -->
+        <section class="dash-section active" id="section-overview">
+          <div class="dash-header">
+            <h2><i class="fas fa-chart-pie"></i> Overview</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="num" id="statLiked">0</div><div class="lbl">Items Liked</div></div>
+            <div class="stat-card"><div class="num" id="statSaved">0</div><div class="lbl">Items Saved</div></div>
+            <div class="stat-card"><div class="num" id="statComponents">0</div><div class="lbl">Components Saved</div></div>
+            <div class="stat-card"><div class="num" id="statBackgrounds">0</div><div class="lbl">Backgrounds Saved</div></div>
+          </div>
+          <div class="section-header" style="margin-bottom:16px;">
+            <h3 class="section-title" style="font-size:1.1rem;"><i class="fas fa-clock"></i> Recently Saved</h3>
+          </div>
+          <div class="item-list" id="recentSaved">
+            <div class="empty-state" style="padding:32px 0;"><i class="fas fa-bookmark"></i><h3>Nothing saved yet</h3><p>Browse components and backgrounds and click Save to build your collection.</p></div>
+          </div>
+        </section>
+
+        <!-- Saved Items -->
+        <section class="dash-section" id="section-saved">
+          <div class="dash-header">
+            <h2><i class="fas fa-bookmark"></i> Saved Items</h2>
+          </div>
+          <div class="section-tabs">
+            <button class="sect-tab active" data-tab="saved-components">Components</button>
+            <button class="sect-tab" data-tab="saved-backgrounds">Backgrounds</button>
+          </div>
+          <div class="tab-pane active" id="saved-components">
+            <div class="item-list" id="savedComponentsList"></div>
+          </div>
+          <div class="tab-pane" id="saved-backgrounds">
+            <div class="item-list" id="savedBackgroundsList"></div>
+          </div>
+        </section>
+
+        <!-- Liked Items -->
+        <section class="dash-section" id="section-liked">
+          <div class="dash-header">
+            <h2><i class="fas fa-heart"></i> Liked Items</h2>
+          </div>
+          <div class="section-tabs">
+            <button class="sect-tab active" data-tab="liked-components">Components</button>
+            <button class="sect-tab" data-tab="liked-backgrounds">Backgrounds</button>
+          </div>
+          <div class="tab-pane active" id="liked-components">
+            <div class="item-list" id="likedComponentsList"></div>
+          </div>
+          <div class="tab-pane" id="liked-backgrounds">
+            <div class="item-list" id="likedBackgroundsList"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="previewModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Preview</h2>
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="preview-container" id="modalPreview"></div>
+        <div class="code-tabs">
+          <div class="code-tab-buttons">
+            <button class="code-tab-btn active" data-tab="html">HTML</button>
+            <button class="code-tab-btn" data-tab="css">CSS</button>
+            <button class="code-tab-btn" data-tab="js">JS</button>
+          </div>
+          <div class="code-panel active" data-panel="html">
+            <div class="code-header"><span>HTML</span><button class="copy-btn" data-copy="html"><i class="fas fa-copy"></i> Copy</button></div>
+            <pre><code id="modalHtml"></code></pre>
+          </div>
+          <div class="code-panel" data-panel="css">
+            <div class="code-header"><span>CSS</span><button class="copy-btn" data-copy="css"><i class="fas fa-copy"></i> Copy</button></div>
+            <pre><code id="modalCss"></code></pre>
+          </div>
+          <div class="code-panel" data-panel="js">
+            <div class="code-header"><span>JS</span><button class="copy-btn" data-copy="js"><i class="fas fa-copy"></i> Copy</button></div>
+            <pre><code id="modalJs"></code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-meta">
+          <span id="modalAuthor"></span>
+          <span id="modalCategory"></span>
+          <span><i class="fas fa-heart"></i> <span id="modalLikes">0</span></span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline btn-sm" id="modalLikeBtn"><i class="far fa-heart"></i> Like</button>
+          <button class="btn btn-outline btn-sm" id="modalSaveBtn"><i class="far fa-bookmark"></i> Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/animations.js"></script>
+</body>
+</html>
